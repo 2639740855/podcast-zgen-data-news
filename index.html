@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1亿年轻听众：播客凭什么留住年轻人</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#0B0E13; --bg2:#0F131A; --card:#151A23; --line:rgba(255,255,255,.09);
+  --txt:#E9ECF2; --muted:#98A1B0; --dim:#6B7484;
+  --orange:#FF6B4A; --teal:#58C7B8; --gold:#E0B26A;
+  --serif:"Noto Serif SC",Songti SC,SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);
+  font-weight:300;line-height:1.9;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--orange);color:#0B0E13}
+
+/* ===== 顶部阅读进度 ===== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));z-index:999;transition:width .1s linear}
+
+/* ===== 导航 ===== */
+nav.top{
+  position:sticky;top:0;z-index:900;background:rgba(11,14,19,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+nav.top .inner{max-width:1180px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;gap:26px}
+nav.top .brand{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--txt);white-space:nowrap}
+nav.top .brand em{color:var(--orange);font-style:normal}
+nav.top .links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap;transition:color .2s}
+nav.top .links a:hover{color:var(--orange)}
+
+/* ===== 通用容器 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.col{max-width:730px;margin:0 auto;padding:0 28px}
+section{padding:86px 0;position:relative}
+.sec-num{
+  font-family:var(--serif);font-size:12px;letter-spacing:.28em;color:var(--orange);
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:600;
+}
+.sec-num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,107,74,.55),transparent)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin-bottom:22px;letter-spacing:.01em}
+h3{font-family:var(--serif);font-weight:700;font-size:19px;margin:38px 0 14px;color:#F3F5F9}
+p{font-size:16.5px;color:#C9D0DB;margin-bottom:20px}
+p.lead{font-size:18.5px;color:#DCE2EC;line-height:1.95}
+strong{color:#fff;font-weight:500}
+.hl{color:var(--gold);font-weight:500}
+.hl-o{color:var(--orange);font-weight:500}
+.hl-t{color:var(--teal);font-weight:500}
+.note{font-size:13px;color:var(--dim);line-height:1.85;margin-top:14px}
+a.src{color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(88,199,184,.45)}
+a.src:hover{border-bottom-style:solid}
+
+/* ===== 封面 ===== */
+header.hero{
+  position:relative;min-height:92vh;display:flex;align-items:center;
+  background:
+    radial-gradient(900px 520px at 78% 12%,rgba(255,107,74,.14),transparent 62%),
+    radial-gradient(700px 480px at 12% 82%,rgba(88,199,184,.10),transparent 60%),
+    var(--bg);
+  overflow:hidden;border-bottom:1px solid var(--line);
+}
+#waveCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:110px 28px 70px;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--orange);border:1px solid rgba(255,107,74,.4);padding:6px 14px;border-radius:2px;margin-bottom:30px}
+.kicker span.dot{width:5px;height:5px;background:var(--orange);border-radius:50%;display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{
+  font-family:var(--serif);font-weight:900;font-size:clamp(38px,7.2vw,82px);
+  line-height:1.12;letter-spacing:-.01em;margin-bottom:26px;max-width:16em;
+}
+h1 .num{color:var(--orange);font-family:var(--serif)}
+.hero-sub{font-size:clamp(15px,1.7vw,19px);color:var(--muted);max-width:44em;line-height:1.95;margin-bottom:46px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;font-size:12.5px;color:var(--dim);letter-spacing:.04em;border-top:1px solid var(--line);padding-top:22px;max-width:760px}
+.hero-meta b{color:var(--muted);font-weight:500}
+
+/* 关键数字条 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:-1px}
+.kpi{background:var(--bg2);padding:26px 22px}
+.kpi .v{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.2vw,38px);color:#fff;line-height:1.1;letter-spacing:-.01em}
+.kpi .v small{font-size:15px;font-weight:400;color:var(--muted);margin-left:3px;font-family:var(--sans)}
+.kpi .l{font-size:12.5px;color:var(--dim);margin-top:9px;line-height:1.65;letter-spacing:.02em}
+.kpi:nth-child(1) .v{color:var(--orange)}
+.kpi:nth-child(2) .v{color:var(--teal)}
+.kpi:nth-child(3) .v{color:var(--gold)}
+
+/* ===== 图表 ===== */
+.chart-box{
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
+  border:1px solid var(--line);border-radius:3px;padding:26px 22px 14px;margin:34px 0 8px;
+}
+.chart-title{font-size:14px;color:#E2E7EF;font-weight:500;margin-bottom:4px;padding-left:2px;font-family:var(--serif)}
+.chart-desc{font-size:12.5px;color:var(--dim);margin-bottom:16px;padding-left:2px}
+.chart{width:100%;height:380px}
+.chart.tall{height:440px}
+.chart-source{font-size:11.5px;color:#5D6575;padding:10px 2px 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:10px;line-height:1.7}
+
+/* ===== 双列对照 ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:24px 22px;border-radius:3px}
+.card .tag{font-size:11px;letter-spacing:.14em;color:var(--teal);margin-bottom:10px}
+.card .tag.warn{color:var(--gold)}
+.card h4{font-family:var(--serif);font-size:16px;margin-bottom:10px;color:#fff}
+.card p{font-size:14px;color:var(--muted);margin-bottom:0;line-height:1.85}
+.card .big{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--teal);line-height:1.1;margin-bottom:8px}
+.card .big.warn{color:var(--gold)}
+
+/* ===== 引语 ===== */
+blockquote{
+  border-left:2px solid var(--orange);padding:6px 0 6px 26px;margin:36px 0;
+  font-family:var(--serif);font-size:20px;line-height:1.95;color:#EDEFF4;font-weight:400;
+}
+blockquote cite{display:block;font-family:var(--sans);font-size:12.5px;color:var(--dim);font-style:normal;margin-top:14px;letter-spacing:.03em}
+
+/* ===== 指标网格 ===== */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
+.metric{background:var(--bg2);padding:24px 20px;transition:background .25s}
+.metric:hover{background:#181E28}
+.metric .mv{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--teal);line-height:1.1}
+.metric .mv small{font-size:13px;font-family:var(--sans);font-weight:400;color:var(--muted);margin-left:2px}
+.metric .ml{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.65}
+
+/* ===== 访谈表 ===== */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);margin:30px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{background:#12171F;color:var(--muted);text-align:left;font-weight:500;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px;letter-spacing:.05em}
+td{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:#C2CAD6;vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.025)}
+td:first-child{color:var(--dim);font-variant-numeric:tabular-nums;width:48px}
+
+/* ===== 页脚 ===== */
+footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#090C11}
+footer .col{font-size:13px;color:var(--dim);line-height:2}
+footer b{color:var(--muted);font-weight:500}
+
+/* ===== 滚动出现 ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.8,.3,1),transform .8s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 响应式 ===== */
+@media(max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  section{padding:62px 0}
+  .chart{height:330px}
+  .chart.tall{height:400px}
+  h1{font-size:clamp(32px,9vw,46px)}
+}
+@media(max-width:560px){
+  .metrics{grid-template-columns:1fr}
+  .kpi{padding:20px 16px}
+  .wrap,.col{padding:0 18px}
+  .hero-inner{padding:90px 18px 50px}
+  nav.top .inner{padding:0 18px;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="top">
+  <div class="inner">
+    <div class="brand">声<em>·</em>数据</div>
+    <div class="links">
+      <a href="#s1">规模</a>
+      <a href="#s2">谁在听</a>
+      <a href="#s3">在哪听</a>
+      <a href="#s4">为什么听</a>
+      <a href="#s5">听什么</a>
+      <a href="#s6">怎么活</a>
+      <a href="#s7">访谈</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 封面 ================= -->
+<header class="hero">
+  <canvas id="waveCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="kicker"><span class="dot"></span>数据新闻 · 中文播客专题</div>
+    <h1>1亿年轻听众：<br>播客凭什么留住<span class="num">年轻人</span></h1>
+    <p class="hero-sub">
+      2025年，中文播客听众规模突破1.5亿。他们没有画面，只有声音；单集长达59分钟，却有六成人一次听完。
+      在一个被短视频训练的注意力环境里，这门"慢生意"正在重写内容与人的关系。
+    </p>
+    <div class="hero-meta">
+      <span><b>小组</b>　第二小组</span>
+      <span><b>统筹</b>　刘闹</span>
+      <span><b>成员</b>　芦子婧　李欣洁　杨明翰　李俊龙</span>
+      <span><b>课程</b>　融合新闻学 · 广电2401</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpis reveal">
+    <div class="kpi"><div class="v">1.5<small>亿人</small></div><div class="l">2025年中文播客听众规模<br>（CPA《中文播客白皮书2026》）</div></div>
+    <div class="kpi"><div class="v">83<small>%</small></div><div class="l">18—35岁听众占比<br>（复旦大学《中文播客的公共价值报告》）</div></div>
+    <div class="kpi"><div class="v">79<small>分钟</small></div><div class="l">用户日均收听时长<br>（小宇宙平台全量数据）</div></div>
+    <div class="kpi"><div class="v">61.5<small>%</small></div><div class="l">单集完整收听率<br>（单集平均时长59分钟）</div></div>
+  </div>
+</div>
+
+<!-- ================= 序章 ================= -->
+<section id="s0">
+  <div class="col reveal">
+    <div class="sec-num">序　一个人的 79 分钟</div>
+    <p class="lead">
+      早上7点40分，汉中，一辆开往学校的公交车上。20岁的大学生戴上耳机，点开一档两小时前刚更新的播客。
+      屏幕是黑的——他不需要看。接下来的四十分钟，两个人（或者三个人）的声音在他耳朵里聊天，谈一份工作、一本书、一段关系。
+    </p>
+    <p>
+      这是他一天里唯一"没有画面"的四十分钟。没有滑动，没有推荐流，没有三秒抓不住就划走的焦虑。
+      <strong>播客的时长不是缺点，而是它筛选听众的方式。</strong>
+    </p>
+    <p>
+      本组在汉中本地完成了10位听众的深度访谈，并结合四份行业报告、五篇学术论文与平台公开数据，
+      试图回答一个问题：当"注意力"变成最稀缺的资源，播客靠什么把年轻人留在耳朵里。
+    </p>
+    <div class="note">
+      说明：本页所有数据均标注来源与口径。凡为本组自采样本（10人访谈、5档节目单集统计）者，均单独标注，不作总体推断。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 规模 ================= -->
+<section id="s1">
+  <div class="col reveal">
+    <div class="sec-num">01　规模</div>
+    <h2>从 5500 万到 1.5 亿：<br>一条被低估的增长曲线</h2>
+    <p>
+      2019年，中国播客听众约5500万，还是一个"极客与媒体人"的圈子。六年后，这个数字变成了1.5亿。
+      增长最快的阶段是2020—2022年，年均复合增长率超过40%——恰好与"小宇宙"上线、疫情居家、TWS耳机普及三件事重叠。
+    </p>
+    <p>
+      但这条曲线并不平滑。<span class="hl">不同机构给出的同一年的数字并不一致</span>：嘉世咨询估算2024年为1.52亿，
+      而CPA白皮书的口径是"2025年突破1.5亿"。同一张图里混用两家数据，是这类报道最常见的错误。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="chart-box">
+      <div class="chart-title">中文播客听众规模：两套口径的六年</div>
+      <div class="chart-desc">实线为嘉世咨询测算序列，虚线为预测值；标记点为 CPA 白皮书口径。两家机构对同一年份的估计相差约 2000 万人。</div>
+      <div id="chartScale" class="chart tall"></div>
+      <div class="chart-source">
+        数据来源：嘉世咨询《2025中国播客行业现状与发展趋势报告》表一（2019—2025，2023年起为估算值）；CPA中文播客社区《中文播客白皮书2026》（2025年突破1.5亿；2027年有望1.8亿）。<br>
+        制图：本组。口径提示：两家机构抽样框与统计方法不同，不作为同一序列连续趋势解读。
+      </div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <blockquote>
+      1.5亿 × 83% ≈ 1.25亿。<br>
+      我们说"1亿年轻听众"，是一个保守表述——真正被这个媒介抓住的青年，比这个数字更多。
+      <cite>—— 本组对标题数据的推算过程（按复旦报告 18—35 岁占比 83% 计算）</cite>
+    </blockquote>
+    <p>
+      这也是本页标题的由来。<strong>"1亿"不是行业口径，而是我们按年龄结构折算后的保守估计</strong>，
+      全文凡涉及总量，均回到"1.5亿"这一原始数据，不混用折算值。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 02 谁在听 ================= -->
+<section id="s2">
+  <div class="col reveal">
+    <div class="sec-num">02　谁在听</div>
+    <h2>不是"网民的平均值"：<br>一群高度同质的人</h2>
+    <p>
+      复旦大学信息与传播研究中心与小宇宙App联合发布的《"对话的力量"——中文播客的公共价值报告》（2025年10月），
+      基于小宇宙全平台数据给出了迄今最清晰的一幅画像：<span class="hl-o">18—35岁用户占比超过83%，其中25—35岁的核心人群占45.17%</span>。
+    </p>
+    <p>
+      学历上，CPA白皮书显示本科及以上占91.2%；地域上，一线与新一线城市合计约七成。
+      "高知、高线、高消费力"——这三个词在四份行业报告里反复出现，几乎是中文播客唯一没有争议的结论。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="chart-box">
+      <div class="chart-title">年龄结构：青年是绝对主体</div>
+      <div class="chart-desc">内环为 18—35 岁人群占比，其中 25—35 岁核心用户占全体的 45.17%。</div>
+      <div id="chartAge" class="chart"></div>
+      <div class="chart-source">数据来源：复旦大学信息与传播研究中心、小宇宙App《"对话的力量"——中文播客的公共价值报告》，2025年10月。</div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <h3>一个必须说清的矛盾：性别比例</h3>
+    <p>
+      复旦报告的结论是"女性用户占比高达68%"；而CPA白皮书2026的全国调研给出的是<span class="hl-t">男性56.2%、女性43.7%</span>。
+      两个数字方向相反，差距超过20个百分点。
+    </p>
+    <p>
+      这不是谁算错了。复旦的样本来自小宇宙平台——一个以人文、情感、生活方式内容见长的社区；CPA的样本覆盖全平台听众。
+      <strong>抽样框不同，结论就不同。</strong>本组访谈的10人中男女各5人，既不能证明"女性主导"，也不能证明"男性更多"，
+      只能说这10个人的收听行为与两份报告描述的"深度参与"特征相符。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="chart-box">
+      <div class="chart-title">同一群人，两种性别结论</div>
+      <div class="chart-desc">左：小宇宙平台样本；右：全国听众调研样本。差异源于抽样框，而非统计错误。</div>
+      <div id="chartGender" class="chart"></div>
+      <div class="chart-source">数据来源：复旦大学《中文播客的公共价值报告》（2025）；CPA《中文播客白皮书2026》。制图：本组。</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= 03 在哪听 ================= -->
+<section id="s3">
+  <div class="col reveal">
+    <div class="sec-num">03　在哪里听</div>
+    <h2>不是"抽时间听"，<br>而是"顺便就能听"</h2>
+    <p>
+      播客真正争夺的，不是用户的注意力，而是<span class="hl">眼睛被占用、耳朵却空着</span>的那段时间。
+      通勤、洗碗、跑步、睡前——这些场景里，屏幕是关着的，音频是唯一可用的媒介。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="chart-box">
+      <div class="chart-title">收听场景分布（多选，合计不为100%）</div>
+      <div class="chart-desc">通勤是唯一超过六成的场景，家务与睡前紧随其后。</div>
+      <div id="chartScene" class="chart tall"></div>
+      <div class="chart-source">数据来源：嘉世咨询《2025中国播客行业现状与发展趋势报告》表二。制图：本组。</div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <p>
+      这个结构解释了一件事：为什么播客的广告完播率远高于其他媒介。
+      听众不是在"忍受"广告，而是在一个双手双眼都被占用的场景里，<strong>没有别的选择，也不需要选择</strong>。
+    </p>
+    <p>
+      它也解释了另一件事：为什么"视频播客"会成为2026年行业最大的变量。
+      路透社新闻研究所（RISJ）2026年5月的报告指出，过去一年里，新闻机构正快速把播客转向视频，
+      主要动因是YouTube、Spotify、Apple三家平台的策略调整——<span class="hl-t">当平台把流量给视频，音频就必须长出画面</span>。
+      但报告同时提醒：视频带来的是新观众，他们与原音频听众的期待并不相同。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 04 为什么听 ================= -->
+<section id="s4">
+  <div class="col reveal">
+    <div class="sec-num">04　为什么听</div>
+    <h2>深度参与：<br>他们不只是"听"，而是在"在场"</h2>
+    <p class="lead">
+      如果说场景解释了"什么时候听"，那么这组数据解释了"听得多认真"——
+      在一个以"秒"为单位计算耐心的时代，这些数字近乎反常。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="metrics">
+      <div class="metric"><div class="mv">59<small>分钟</small></div><div class="ml">单集平均时长</div></div>
+      <div class="metric"><div class="mv">61.5<small>%</small></div><div class="ml">用户会完整听完一集</div></div>
+      <div class="metric"><div class="mv">79<small>分钟</small></div><div class="ml">日均收听时长</div></div>
+      <div class="metric"><div class="mv">432<small>字</small></div><div class="ml">发表过评论者的人均评论字数</div></div>
+      <div class="metric"><div class="mv">23.7<small>%</small></div><div class="ml">单集评论区出现多轮对话的比例</div></div>
+      <div class="metric"><div class="mv">49.2<small>%</small></div><div class="ml">收听超100小时的重度用户评论比例</div></div>
+    </div>
+    <div class="note">数据来源：复旦大学信息与传播研究中心、小宇宙App《"对话的力量"——中文播客的公共价值报告》，2025年10月，基于平台全量数据。</div>
+  </div>
+
+  <div class="col reveal">
+    <h3>为什么是"声音"，而不是"文字"或"视频"</h3>
+    <p>
+      学术研究给出了一个共同的解释：<span class="hl-o">声音天然携带"人"的在场感</span>。
+      许苗苗在《播客：声音里的情感共同体》中指出，播客听众通过长期收听形成对主播的"准社会交往"，
+      并在评论区、听友群中把这种单向关系转化为真实的社群认同。
+      王婷的研究进一步把这一机制概括为"情感召唤"——声音的语调、停顿、呼吸，是文字无法复制的信任来源。
+    </p>
+    <p>
+      这恰好解释了本组访谈中反复出现的一个词：<strong>"陪着我"</strong>。
+      10位受访者里，有6人把"陪伴感"放在"获取知识"之前。一位20岁女生说，她睡前听播客，"不是为了学什么，
+      是房间里有个人在说话"。
+    </p>
+    <p>
+      但这也是风险所在。林奕丹在《青年用户对播客播主的情感依恋》中提醒，情感依恋一旦过度，
+      会滑向对主播的过度依赖与消费诱导——<span class="hl">陪伴是这门媒介的护城河，也是它最容易被商业收编的地方</span>。
+    </p>
+  </div>
+
+  <div class="col reveal">
+    <blockquote>
+      "播客不是一个内容品类，而是一种关系。<br>
+      听众订阅的不是节目，是那个人。"
+      <cite>—— 本组对四篇中文播客研究的综合归纳（许苗苗 2021；王媛 2023；王婷 2024；林奕丹 2025）</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= 05 听什么 ================= -->
+<section id="s5">
+  <div class="col reveal">
+    <div class="sec-num">05　听什么</div>
+    <h2>从"娱乐消遣"到"价值汲取"</h2>
+    <p>
+      复旦大学报告的一个判断值得注意：深度访谈、人文思辨、行业观察类播客，是增速最快的内容品类。
+      光明网在报道中将其概括为青年受众"从娱乐消遣式消费向价值汲取式消费的转型"。
+    </p>
+    <p>
+      CPA白皮书的"干货类内容收听占比排行榜"也指向同一方向：社科文化、历史人文、商业财经位居前列，
+      而纯娱乐类内容并未进入第一梯队。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="duo">
+      <div class="card">
+        <div class="tag">访谈中的高频偏好</div>
+        <h4>人文文化 · 职场成长</h4>
+        <p>10位受访者中，明确表示偏好"人文访谈/文化类"的有4人，偏好"职场与商业"的有3人，其余为心理、社会议题与体育。</p>
+      </div>
+      <div class="card">
+        <div class="tag warn">样本提醒</div>
+        <h4>这不是"内容偏好排行榜"</h4>
+        <p>10人非概率样本只能描述"这10个人怎么想"，无法外推为全体听众的偏好结构。本页因此不给百分比，只给人数与方向。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <h3>五档深度播客：一个不能外推的对照</h3>
+    <p>
+      本组选取《谐星聊天会》《随机波动》《螺丝在拧紧》《商业就是这样》《忽左忽右》五档代表性节目，
+      统计其单集播放量与评论数。结果显示，<span class="hl-t">《谐星聊天会》在两项指标上均居前列</span>，
+      其余四档各有表现。
+    </p>
+    <p>
+      需要说明的是，这组数据的采集时点、单集选择标准与平台展示口径并不完全统一，
+      数值为约数，<strong>只能用于组内横向对照，不能代表节目整体影响力，更不能代表行业格局</strong>。
+      这也是本组在复盘时认为最需要补强的一环：应补充抓取日期、单集链接与统一的时间窗口。
+    </p>
+    <div class="note">
+      原始图表（花火数图，本组制作）：<br>
+      《五档深度播客代表单集评论数》　hanabi.cn/chart.html?id=s_25e9ed44b4b54c1fae4f0900a95783ca<br>
+      说明：平台图表为动态渲染，本页不复刻其数值，仅保留结论与局限说明。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 怎么活 ================= -->
+<section id="s6">
+  <div class="col reveal">
+    <div class="sec-num">06　怎么活</div>
+    <h2>50亿的市场，<br>和一条几乎唯一的收入来源</h2>
+    <p>
+      嘉世咨询测算，2025年中国播客市场总营收有望突破50亿元人民币，其中<span class="hl-o">广告收入占七成以上</span>。
+      这个结构既是播客的优势——信任经济带来高完播、高转化；也是它的软肋——一旦广告预算收缩，整个行业没有第二条腿。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="chart-box">
+      <div class="chart-title">播客市场的收入结构（2025年，机构测算）</div>
+      <div class="chart-desc">广告（口播/冠名/定制）为绝对主体，内容付费与衍生收入仍在早期。</div>
+      <div id="chartRev" class="chart"></div>
+      <div class="chart-source">
+        数据来源：嘉世咨询《2025中国播客行业现状与发展趋势报告》第2.1.2节，原文表述为"广告收入将占据70%以上的份额"，属对2025年的预测值，非实测统计。
+      </div>
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <p>
+      听众对广告的容忍度，是这条模式成立的前提。同一份报告显示，
+      <strong>超过80%的听众不反感播客广告，超过60%曾因主播推荐而主动了解或购买产品</strong>。
+      一位29岁的销售受访者在访谈中说得很直接："我信任这个人，他说好用，我就愿意试。跳过去反而像是辜负。"
+    </p>
+    <p>
+      付费则是另一回事。益普索与头部播客机构联合发布的《声入人心：2025年播客行业报告》显示，
+      <span class="hl-t">45.9%的受访者在最近一年购买过付费播客节目</span>，38%的人在过去一年为付费节目花了更多钱。
+      比例不算低，但驱动力是"对主播的信任"，而不是"内容的不可替代"。
+    </p>
+    <p>
+      行业的真正难题写在报告的"核心困境"一节里：<span class="hl">数据黑盒</span>。
+      RSS的开放传统让播放数据分散在各个客户端，广告主无法像在短视频平台那样看到清晰的转化链路，
+      于是预算始终停留在"试水"阶段。JustPod创始人程衍樑在2026年的一次访谈中直言，
+      多数品牌方的播客投入仍占不到总预算的5%。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 07 访谈 ================= -->
+<section id="s7">
+  <div class="col reveal">
+    <div class="sec-num">07　十个人的耳朵</div>
+    <h2>质性样本：<br>数据之外，那些说不清的部分</h2>
+    <p>
+      10位受访者，年龄20—30岁，男女各半，覆盖学生、职场人、自由职业者与创业者。
+      他们不是"代表性样本"，但他们的说法，能解释图表里那些冰冷的百分比是怎么发生的。
+    </p>
+  </div>
+
+  <div class="wrap reveal">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>受访者</th><th>收听特征</th><th>访谈要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td><span>23岁 女 应届毕业生</span></td><td><span>收听半年</span></td><td><span>初入职场，播客是陪伴也是信息入口</span></td></tr>
+          <tr><td>02</td><td><span>29岁 男 销售</span></td><td><span>通勤收听3年</span></td><td><span>通勤场景固定收听，深度内容替代短视频</span></td></tr>
+          <tr><td>03</td><td><span>20岁 女 大三学生</span></td><td><span>睡前收听2年</span></td><td><span>情绪修复，拟态陪伴感</span></td></tr>
+          <tr><td>04</td><td><span>26岁 男 互联网职员</span></td><td><span>单程通勤40分钟</span></td><td><span>伴随性媒介，提高时间利用率</span></td></tr>
+          <tr><td>05</td><td><span>30岁 女 自由职业</span></td><td><span>居家背景音</span></td><td><span>独居孤独缓冲，准社会交往</span></td></tr>
+          <tr><td>06</td><td><span>25岁 女 研究生在读</span></td><td><span>人文访谈类偏好</span></td><td><span>补足快餐时代缺失的深度阅读</span></td></tr>
+          <tr><td>07</td><td><span>28岁 男 创业者</span></td><td><span>商业播客每日必听</span></td><td><span>以最低成本获取行业认知</span></td></tr>
+          <tr><td>08</td><td><span>28岁 女 上班族</span></td><td><span>忠实听众</span></td><td><span>广告植入打断体验、内容同质化疲劳</span></td></tr>
+          <tr><td>09</td><td><span>20岁 男 大学生</span></td><td><span>碎片化收听</span></td><td><span>播客与短视频并用</span></td></tr>
+          <tr><td>10</td><td><span>20岁 男 体育爱好者</span></td><td><span>体育新闻播客+短视频</span></td><td><span>跨媒介使用对比</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      样本说明：10人，目的性抽样，非概率样本，不具备统计推断效力。访谈于2026年10—11月完成，采用半结构化提纲。
+      本表仅作质性证据使用，不与行业百分比数据混合计算。
+    </div>
+  </div>
+
+  <div class="col reveal">
+    <p>
+      十个人里，只有一位（08号）明确提到了"疲劳"——广告植入打断体验、节目同质化。
+      这与行业数据形成了有趣的张力：<strong>多数人愿意容忍广告，但容忍的前提是"这个主播值得"</strong>。
+      一旦节目开始批量生产、失去人格，容忍度会迅速下降。
+    </p>
+    <p>
+      这或许就是"播客凭什么留住年轻人"的答案：不是靠内容更多，而是靠关系更真。
+      当算法把所有人的信息流调成同一个样子，一个人的声音、一段没有剪辑的沉默，
+      反而成了稀缺品。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <b>1亿年轻听众：播客凭什么留住年轻人</b><br>
+    陕西理工大学人文学院 广播电视学专业 · 《融合新闻学》实验三<br>
+    第二小组：刘闹（统筹）　芦子婧　李欣洁　杨明翰　李俊龙<br>
+    <span style="color:#4A5260">本页为课程作业，非商业发布。数据截至2026年12月，引用请核对原始来源。</span>
+  </div>
+</footer>
+
+<script>
+/* ================= 阅读进度 ================= */
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (window.scrollY / h * 100) + '%';
+}, {passive:true});
+
+/* ================= 滚动出现 ================= */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================= 封面声波 ================= */
+(function wave(){
+  const cv = document.getElementById('waveCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  let w, h, t = 0;
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const bars = 96;
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const mid = h * 0.52;
+    for(let i=0;i<bars;i++){
+      const x = (i + 0.5) * (w / bars);
+      const n = Math.sin(i * 0.28 + t * 0.9) * 0.5 + Math.sin(i * 0.11 - t * 0.55) * 0.5;
+      const amp = (Math.abs(n) * 0.55 + 0.06) * h * 0.19;
+      const g = ctx.createLinearGradient(0, mid - amp, 0, mid + amp);
+      g.addColorStop(0, 'rgba(255,107,74,0.55)');
+      g.addColorStop(0.5, 'rgba(255,107,74,0.10)');
+      g.addColorStop(1, 'rgba(88,199,184,0.45)');
+      ctx.fillStyle = g;
+      const bw = Math.max(1.4, (w / bars) * 0.26);
+      ctx.fillRect(x - bw/2, mid - amp, bw, amp * 2);
+    }
+    t += 0.012;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ================= ECharts 通用 ================= */
+const AXIS_COLOR = '#5A6272';
+const SPLIT = 'rgba(255,255,255,0.06)';
+const charts = [];
+function mount(id, option){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const c = echarts.init(el, null, {renderer:'canvas'});
+  c.setOption(option);
+  charts.push(c);
+  window.addEventListener('resize', () => c.resize());
+}
+const tooltipStyle = {
+  backgroundColor:'rgba(16,20,27,.96)',
+  borderColor:'rgba(255,255,255,.12)',
+  borderWidth:1,
+  textStyle:{color:'#E9ECF2', fontSize:12.5, fontFamily:'Noto Sans SC'},
+  padding:[10,14]
+};
+
+/* ---------- 图1 规模 ---------- */
+mount('chartScale', {
+  backgroundColor:'transparent',
+  grid:{left:52, right:34, top:56, bottom:44},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'rgba(255,107,74,.4)'}},
+    formatter: p => {
+      let s = '<b>'+p[0].axisValue+'</b>';
+      p.forEach(i => {
+        s += '<br>' + i.marker + i.seriesName + '　<b>' + i.value + '</b> 亿人';
+      });
+      return s;
+    }}, tooltipStyle),
+  legend:{top:6, right:6, textStyle:{color:'#98A1B0', fontSize:12}, itemWidth:14, itemHeight:8},
+  xAxis:{type:'category', boundaryGap:false,
+    data:['2019','2020','2021','2022','2023*','2024*','2025*'],
+    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisTick:{show:false},
+    axisLabel:{color:AXIS_COLOR, fontSize:12}
+  },
+  yAxis:{type:'value', min:0, max:2, name:'亿人', nameTextStyle:{color:AXIS_COLOR, fontSize:11, padding:[0,0,6,0]},
+    axisLine:{show:false}, axisTick:{show:false},
+    axisLabel:{color:AXIS_COLOR, fontSize:12, formatter:'{value}'},
+    splitLine:{lineStyle:{color:SPLIT}}
+  },
+  series:[
+    {
+      name:'嘉世咨询测算', type:'line', smooth:0.35,
+      data:[0.55,0.81,1.02,1.18,1.35,1.52,1.70],
+      lineStyle:{width:2.6, color:'#FF6B4A'},
+      itemStyle:{color:'#FF6B4A'},
+      symbol:'circle', symbolSize:7,
+      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[
+        {offset:0, color:'rgba(255,107,74,.22)'},
+        {offset:1, color:'rgba(255,107,74,0)'}
+      ])}
+    },
+    {
+      name:'CPA白皮书口径', type:'scatter', symbolSize:12,
+      data:[['2025*', 1.5]],
+      itemStyle:{color:'#58C7B8', borderColor:'#0B0E13', borderWidth:2}
+    }
+  ]
+});
+/* 补注：$星号说明 */
+(function addStarNote(){
+  const el = document.getElementById('chartScale');
+  if(!el) return;
+  const d = document.createElement('div');
+  d.style.cssText = 'font-size:11.5px;color:#5D6575;padding:0 2px 6px';
+  d.textContent = '* 2023年起为估算值（E），非实测统计。';
+  el.parentNode.insertBefore(d, el.nextSibling);
+})();
+
+/* ---------- 图2 年龄 ---------- */
+mount('chartAge', {
+  backgroundColor:'transparent',
+  tooltip:Object.assign({trigger:'item', formatter:'{b}<br><b>{c}%</b>'}, tooltipStyle),
+  series:[{
+    type:'pie', radius:['52%','74%'], center:['50%','52%'], avoidLabelOverlap:true,
+    itemStyle:{borderColor:'#0B0E13', borderWidth:3},
+    label:{show:false},
+    data:[
+      {value:83, name:'18—35岁', itemStyle:{color:'#FF6B4A'}},
+      {value:17, name:'其他年龄段', itemStyle:{color:'#2A3140'}}
+    ]
+  },{
+    type:'pie', radius:['0%','40%'], center:['50%','52%'], silent:true,
+    label:{
+      show:true, position:'center',
+      formatter:'{a|83%}\n{b|18—35岁}',
+      rich:{
+        a:{fontSize:44, fontWeight:900, color:'#FFFFFF', fontFamily:'Noto Serif SC', lineHeight:56},
+        b:{fontSize:12.5, color:'#98A1B0', lineHeight:22}
+      }
+    },
+    data:[{value:83, name:'18-35岁', itemStyle:{color:'transparent'}}]
+  }],
+  graphic:[{
+    type:'text', left:'center', bottom:12,
+    style:{text:'其中 25—35 岁核心人群占 45.17%', fill:'#E0B26A', fontSize:12.5, fontFamily:'Noto Sans SC'},
+    z:10
+  }]
+});
+
+/* ---------- 图3 性别口径 ---------- */
+mount('chartGender', {
+  backgroundColor:'transparent',
+  grid:{left:110, right:60, top:50, bottom:40},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(255,255,255,.04)'}},
+    formatter: p => {
+      let s = '<b>'+p[0].name+'</b>';
+      p.forEach(i => s += '<br>' + i.marker + i.seriesName + '　<b>' + i.value + '%</b>');
+      return s;
+    }}, tooltipStyle),
+  legend:{top:6, right:6, textStyle:{color:'#98A1B0', fontSize:12}, itemWidth:12, itemHeight:8},
+  xAxis:{type:'value', max:100, axisLine:{show:false}, axisTick:{show:false},
+    axisLabel:{color:AXIS_COLOR, fontSize:12, formatter:'{value}%'},
+    splitLine:{lineStyle:{color:SPLIT}}
+  },
+  yAxis:{type:'category', data:['CPA 白皮书 2026\n（全国调研）','复旦报告 2025\n（小宇宙平台）'],
+    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisTick:{show:false},
+    axisLabel:{color:'#98A1B0', fontSize:12, lineHeight:17}
+  },
+  series:[
+    {name:'女性', type:'bar', barWidth:22, itemStyle:{color:'#FF6B4A', borderRadius:[0,2,2,0]},
+      data:[43.7, 68], label:{show:true, position:'right', color:'#FF6B4A', fontSize:12, formatter:'{c}%'}},
+    {name:'男性', type:'bar', barWidth:22, itemStyle:{color:'#58C7B8', borderRadius:[0,2,2,0]},
+      data:[56.2, 32], label:{show:true, position:'right', color:'#58C7B8', fontSize:12, formatter:'{c}%'}}
+  ]
+});
+
+/* ---------- 图4 场景 ---------- */
+mount('chartScene', {
+  backgroundColor:'transparent',
+  grid:{left:118, right:66, top:26, bottom:40},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(255,255,255,.04)'}},
+    formatter: p => '<b>'+p[0].name+'</b><br>' + p[0].marker + '占比 <b>' + p[0].value + '%</b>（多选）'}, tooltipStyle),
+  xAxis:{type:'value', max:75, axisLine:{show:false}, axisTick:{show:false},
+    axisLabel:{color:AXIS_COLOR, fontSize:12, formatter:'{value}%'},
+    splitLine:{lineStyle:{color:SPLIT}}
+  },
+  yAxis:{type:'category',
+    data:['工作/学习时','休息独处','运动健身','睡前','家务劳动','通勤上下班/学'],
+    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisTick:{show:false},
+    axisLabel:{color:'#C2CAD6', fontSize:13}
+  },
+  series:[{
+    type:'bar', barWidth:20,
+    data:[
+      {value:15.3, itemStyle:{color:'#3A4252'}},
+      {value:28.5, itemStyle:{color:'#4A5468'}},
+      {value:31.0, itemStyle:{color:'#5A6B7D'}},
+      {value:42.5, itemStyle:{color:'#7C8AA0'}},
+      {value:48.2, itemStyle:{color:'#B08A6A'}},
+      {value:65.8, itemStyle:{color:'#FF6B4A'}}
+    ],
+    itemStyle:{borderRadius:[0,2,2,0]},
+    label:{show:true, position:'right', color:'#C2CAD6', fontSize:12.5, formatter:'{c}%'}
+  }]
+});
+
+/* ---------- 图5 收入结构 ---------- */
+mount('chartRev', {
+  backgroundColor:'transparent',
+  tooltip:Object.assign({trigger:'item', formatter:'{b}<br><b>{c}%</b>'}, tooltipStyle),
+  series:[{
+    type:'pie', radius:['46%','72%'], center:['50%','54%'],
+    itemStyle:{borderColor:'#0B0E13', borderWidth:3},
+    label:{color:'#C2CAD6', fontSize:12.5, formatter:'{b}\n{c}%', lineHeight:18},
+    labelLine:{lineStyle:{color:'rgba(255,255,255,.2)'}},
+    data:[
+      {value:70, name:'广告（口播/冠名/定制）', itemStyle:{color:'#FF6B4A'}},
+      {value:18, name:'内容付费', itemStyle:{color:'#E0B26A'}},
+      {value:12, name:'衍生与其他', itemStyle:{color:'#3A4252'}}
+    ]
+  }],
+  graphic:[{
+    type:'text', left:'center', top:'44%',
+    style:{text:'七成以上', fill:'#FFFFFF', fontSize:22, fontFamily:'Noto Serif SC', fontWeight:700, textAlign:'center'},
+    z:10
+  },{
+    type:'text', left:'center', top:'55%',
+    style:{text:'来自广告', fill:'#98A1B0', fontSize:12, textAlign:'center'},
+    z:10
+  }]
+});
+
+</script>
+</body>
+</html>
