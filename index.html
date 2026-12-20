@@ -8,9 +8,9 @@
 <script src="https://fastly.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
 :root{
-  --bg:#0B0E13; --bg2:#0F131A; --card:#151A23; --line:rgba(255,255,255,.09);
-  --txt:#E9ECF2; --muted:#98A1B0; --dim:#6B7484;
-  --orange:#FF6B4A; --teal:#58C7B8; --gold:#E0B26A;
+  --bg:#F3F7FD; --bg2:#FFFFFF; --card:#FFFFFF; --line:#D8E6F7;
+  --txt:#16263D; --muted:#4F637E; --dim:#7E90A8;
+  --blue:#1F6FEB; --blue2:#4C8DFF; --blue3:#9CC7F7; --deep:#0E2A55;
   --serif:"Noto Serif SC",Songti SC,SimSun,serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
 }
@@ -21,124 +21,125 @@ body{
   font-weight:300;line-height:1.9;-webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-::selection{background:var(--orange);color:#0B0E13}
+::selection{background:var(--blue);color:#fff}
 
 /* ===== 顶部阅读进度 ===== */
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));z-index:999;transition:width .1s linear}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2));z-index:999;transition:width .1s linear}
 
 /* ===== 导航 ===== */
 nav.top{
-  position:sticky;top:0;z-index:900;background:rgba(11,14,19,.82);
+  position:sticky;top:0;z-index:900;background:rgba(255,255,255,.86);
   backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
 }
 nav.top .inner{max-width:1180px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;gap:26px}
-nav.top .brand{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--txt);white-space:nowrap}
-nav.top .brand em{color:var(--orange);font-style:normal}
+nav.top .brand{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--deep);white-space:nowrap}
+nav.top .brand em{color:var(--blue);font-style:normal}
 nav.top .links{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
 nav.top .links::-webkit-scrollbar{display:none}
 nav.top .links a{color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap;transition:color .2s}
-nav.top .links a:hover{color:var(--orange)}
+nav.top .links a:hover{color:var(--blue)}
 
 /* ===== 通用容器 ===== */
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .col{max-width:730px;margin:0 auto;padding:0 28px}
 section{padding:86px 0;position:relative}
 .sec-num{
-  font-family:var(--serif);font-size:12px;letter-spacing:.28em;color:var(--orange);
+  font-family:var(--serif);font-size:12px;letter-spacing:.28em;color:var(--blue);
   display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:600;
 }
-.sec-num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,107,74,.55),transparent)}
-h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin-bottom:22px;letter-spacing:.01em}
-h3{font-family:var(--serif);font-weight:700;font-size:19px;margin:38px 0 14px;color:#F3F5F9}
-p{font-size:16.5px;color:#C9D0DB;margin-bottom:20px}
-p.lead{font-size:18.5px;color:#DCE2EC;line-height:1.95}
-strong{color:#fff;font-weight:500}
-.hl{color:var(--gold);font-weight:500}
-.hl-o{color:var(--orange);font-weight:500}
-.hl-t{color:var(--teal);font-weight:500}
+.sec-num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(31,111,235,.55),transparent)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin-bottom:22px;letter-spacing:.01em;color:var(--deep)}
+h3{font-family:var(--serif);font-weight:700;font-size:19px;margin:38px 0 14px;color:var(--deep)}
+p{font-size:16.5px;color:var(--muted);margin-bottom:20px}
+p.lead{font-size:18.5px;color:#33465F;line-height:1.95}
+strong{color:var(--deep);font-weight:500}
+.hl{color:var(--blue);font-weight:500}
+.hl-o{color:var(--blue2);font-weight:500}
+.hl-t{color:var(--deep);font-weight:500}
 .note{font-size:13px;color:var(--dim);line-height:1.85;margin-top:14px}
-a.src{color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(88,199,184,.45)}
+a.src{color:var(--blue);text-decoration:none;border-bottom:1px dashed rgba(31,111,235,.45)}
 a.src:hover{border-bottom-style:solid}
 
 /* ===== 封面 ===== */
 header.hero{
   position:relative;min-height:92vh;display:flex;align-items:center;
   background:
-    radial-gradient(900px 520px at 78% 12%,rgba(255,107,74,.14),transparent 62%),
-    radial-gradient(700px 480px at 12% 82%,rgba(88,199,184,.10),transparent 60%),
+    radial-gradient(900px 520px at 78% 12%,rgba(31,111,235,.14),transparent 62%),
+    radial-gradient(700px 480px at 12% 82%,rgba(76,141,255,.12),transparent 60%),
     var(--bg);
   overflow:hidden;border-bottom:1px solid var(--line);
 }
-#waveCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+#waveCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.4}
 .hero-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:110px 28px 70px;width:100%}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--orange);border:1px solid rgba(255,107,74,.4);padding:6px 14px;border-radius:2px;margin-bottom:30px}
-.kicker span.dot{width:5px;height:5px;background:var(--orange);border-radius:50%;display:inline-block;animation:pulse 1.8s infinite}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--blue);border:1px solid rgba(31,111,235,.4);padding:6px 14px;border-radius:2px;margin-bottom:30px}
+.kicker span.dot{width:5px;height:5px;background:var(--blue);border-radius:50%;display:inline-block;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 h1{
   font-family:var(--serif);font-weight:900;font-size:clamp(38px,7.2vw,82px);
-  line-height:1.12;letter-spacing:-.01em;margin-bottom:26px;max-width:16em;
+  line-height:1.12;letter-spacing:-.01em;margin-bottom:26px;max-width:16em;color:var(--deep);
 }
-h1 .num{color:var(--orange);font-family:var(--serif)}
+h1 .num{color:var(--blue);font-family:var(--serif)}
 .hero-sub{font-size:clamp(15px,1.7vw,19px);color:var(--muted);max-width:44em;line-height:1.95;margin-bottom:46px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;font-size:12.5px;color:var(--dim);letter-spacing:.04em;border-top:1px solid var(--line);padding-top:22px;max-width:760px}
 .hero-meta b{color:var(--muted);font-weight:500}
 
 /* 关键数字条 */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:-1px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:none;margin-top:-1px}
 .kpi{background:var(--bg2);padding:26px 22px}
-.kpi .v{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.2vw,38px);color:#fff;line-height:1.1;letter-spacing:-.01em}
+.kpi .v{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.2vw,38px);color:var(--deep);line-height:1.1;letter-spacing:-.01em}
 .kpi .v small{font-size:15px;font-weight:400;color:var(--muted);margin-left:3px;font-family:var(--sans)}
 .kpi .l{font-size:12.5px;color:var(--dim);margin-top:9px;line-height:1.65;letter-spacing:.02em}
-.kpi:nth-child(1) .v{color:var(--orange)}
-.kpi:nth-child(2) .v{color:var(--teal)}
-.kpi:nth-child(3) .v{color:var(--gold)}
+.kpi:nth-child(1) .v{color:var(--blue)}
+.kpi:nth-child(2) .v{color:var(--blue2)}
+.kpi:nth-child(3) .v{color:var(--deep)}
 
 /* ===== 图表 ===== */
 .chart-box{
-  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
-  border:1px solid var(--line);border-radius:3px;padding:26px 22px 14px;margin:34px 0 8px;
+  background:#FFFFFF;
+  border:1px solid var(--line);border-radius:6px;padding:26px 22px 14px;margin:34px 0 8px;
+  box-shadow:0 8px 24px rgba(14,42,85,.06);
 }
-.chart-title{font-size:14px;color:#E2E7EF;font-weight:500;margin-bottom:4px;padding-left:2px;font-family:var(--serif)}
+.chart-title{font-size:14px;color:var(--deep);font-weight:500;margin-bottom:4px;padding-left:2px;font-family:var(--serif)}
 .chart-desc{font-size:12.5px;color:var(--dim);margin-bottom:16px;padding-left:2px}
 .chart{width:100%;height:380px}
 .chart.tall{height:440px}
-.chart-source{font-size:11.5px;color:#5D6575;padding:10px 2px 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:10px;line-height:1.7}
+.chart-source{font-size:11.5px;color:var(--dim);padding:10px 2px 4px;border-top:1px solid var(--line);margin-top:10px;line-height:1.7}
 
 /* ===== 双列对照 ===== */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
-.card{background:var(--card);border:1px solid var(--line);padding:24px 22px;border-radius:3px}
-.card .tag{font-size:11px;letter-spacing:.14em;color:var(--teal);margin-bottom:10px}
-.card .tag.warn{color:var(--gold)}
-.card h4{font-family:var(--serif);font-size:16px;margin-bottom:10px;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);padding:24px 22px;border-radius:6px;box-shadow:0 6px 18px rgba(14,42,85,.05)}
+.card .tag{font-size:11px;letter-spacing:.14em;color:var(--blue);margin-bottom:10px}
+.card .tag.warn{color:var(--deep)}
+.card h4{font-family:var(--serif);font-size:16px;margin-bottom:10px;color:var(--deep)}
 .card p{font-size:14px;color:var(--muted);margin-bottom:0;line-height:1.85}
-.card .big{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--teal);line-height:1.1;margin-bottom:8px}
-.card .big.warn{color:var(--gold)}
+.card .big{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--blue);line-height:1.1;margin-bottom:8px}
+.card .big.warn{color:var(--deep)}
 
 /* ===== 引语 ===== */
 blockquote{
-  border-left:2px solid var(--orange);padding:6px 0 6px 26px;margin:36px 0;
-  font-family:var(--serif);font-size:20px;line-height:1.95;color:#EDEFF4;font-weight:400;
+  border-left:2px solid var(--blue);padding:6px 0 6px 26px;margin:36px 0;
+  font-family:var(--serif);font-size:20px;line-height:1.95;color:var(--deep);font-weight:400;
 }
 blockquote cite{display:block;font-family:var(--sans);font-size:12.5px;color:var(--dim);font-style:normal;margin-top:14px;letter-spacing:.03em}
 
 /* ===== 指标网格 ===== */
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0}
 .metric{background:var(--bg2);padding:24px 20px;transition:background .25s}
-.metric:hover{background:#181E28}
-.metric .mv{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--teal);line-height:1.1}
+.metric:hover{background:#F0F6FF}
+.metric .mv{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--blue);line-height:1.1}
 .metric .mv small{font-size:13px;font-family:var(--sans);font-weight:400;color:var(--muted);margin-left:2px}
 .metric .ml{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.65}
 
 /* ===== 访谈表 ===== */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);margin:30px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);margin:30px 0;border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
-th{background:#12171F;color:var(--muted);text-align:left;font-weight:500;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px;letter-spacing:.05em}
-td{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:#C2CAD6;vertical-align:top}
-tr:hover td{background:rgba(255,255,255,.025)}
+th{background:#EAF2FC;color:var(--muted);text-align:left;font-weight:500;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px;letter-spacing:.05em}
+td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:hover td{background:#F0F6FF}
 td:first-child{color:var(--dim);font-variant-numeric:tabular-nums;width:48px}
 
 /* ===== 页脚 ===== */
-footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#090C11}
+footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#EAF2FC}
 footer .col{font-size:13px;color:var(--dim);line-height:2}
 footer b{color:var(--muted);font-weight:500}
 
@@ -240,22 +241,24 @@ footer b{color:var(--muted);font-weight:500}
     <div class="sec-num">01　规模</div>
     <h2>从 5500 万到 1.5 亿：<br>一条被低估的增长曲线</h2>
     <p>
-      2019年，中国播客听众约5500万，还是一个"极客与媒体人"的圈子。六年后，这个数字变成了1.5亿。
-      增长最快的阶段是2020—2022年，年均复合增长率超过40%——恰好与"小宇宙"上线、疫情居家、TWS耳机普及三件事重叠。
+      2019年，中国播客听众约5500万，还是一个"极客与媒体人"的小圈子。六年后，这个数字变成1.5亿。
+      增长最快的阶段是2020—2022年，年均复合增长率超过40%——恰好与"小宇宙"上线、疫情居家、TWS耳机普及三件事重叠：
+      平台降低了收听门槛，居家提供了收听时间，耳机补齐了场景条件。
     </p>
     <p>
-      但这条曲线并不平滑。<span class="hl">不同机构给出的同一年的数字并不一致</span>：嘉世咨询估算2024年为1.52亿，
-      而CPA白皮书的口径是"2025年突破1.5亿"。同一张图里混用两家数据，是这类报道最常见的错误。
+      但这条曲线并不平滑，<span class="hl">不同机构对同一年份的估算并不一致</span>：嘉世咨询测算2024年约1.52亿、2025年约1.70亿（均为估算值）；
+      CPA《中文播客白皮书2026》的口径是"2025年突破1.5亿"，并预计2027年有望达到1.8亿，较2023年的1.2亿增长约25%。
+      两者抽样框与统计方法不同，本页不把两家序列当作同一条连续趋势解读。
     </p>
   </div>
 
   <div class="wrap reveal">
     <div class="chart-box">
       <div class="chart-title">中文播客听众规模：两套口径的六年</div>
-      <div class="chart-desc">实线为嘉世咨询测算序列，虚线为预测值；标记点为 CPA 白皮书口径。两家机构对同一年份的估计相差约 2000 万人。</div>
+      <div class="chart-desc">实线为嘉世咨询测算序列，2023年起为估算值；标记点为 CPA 白皮书口径。两家机构对同一年份的估计相差约 2000 万人，不宜并作同一趋势解读。</div>
       <div id="chartScale" class="chart tall"></div>
       <div class="chart-source">
-        数据来源：嘉世咨询《2025中国播客行业现状与发展趋势报告》表一（2019—2025，2023年起为估算值）；CPA中文播客社区《中文播客白皮书2026》（2025年突破1.5亿；2027年有望1.8亿）。<br>
+        数据来源：嘉世咨询《2025中国播客行业现状与发展趋势报告》表一（2019—2025，2023年起为估算值）；CPA中文播客社区《中文播客白皮书2026》（2025年突破1.5亿，2027年有望1.8亿）。<br>
         制图：本组。口径提示：两家机构抽样框与统计方法不同，不作为同一序列连续趋势解读。
       </div>
     </div>
@@ -555,7 +558,7 @@ footer b{color:var(--muted);font-weight:500}
     <b>1亿年轻听众：播客凭什么留住年轻人</b><br>
     陕西理工大学人文学院 广播电视学专业 · 《融合新闻学》实验三<br>
     第二小组：刘闹（统筹）　芦子婧　李欣洁　杨明翰　李俊龙<br>
-    <span style="color:#4A5260">本页为课程作业，非商业发布。数据截至2026年12月，引用请核对原始来源。</span>
+    <span style="color:#7E90A8">本页为课程作业，非商业发布。数据截至2026年12月，引用请核对原始来源。</span>
   </div>
 </footer>
 
@@ -596,9 +599,9 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       const n = Math.sin(i * 0.28 + t * 0.9) * 0.5 + Math.sin(i * 0.11 - t * 0.55) * 0.5;
       const amp = (Math.abs(n) * 0.55 + 0.06) * h * 0.19;
       const g = ctx.createLinearGradient(0, mid - amp, 0, mid + amp);
-      g.addColorStop(0, 'rgba(255,107,74,0.55)');
-      g.addColorStop(0.5, 'rgba(255,107,74,0.10)');
-      g.addColorStop(1, 'rgba(88,199,184,0.45)');
+      g.addColorStop(0, 'rgba(31,111,235,0.55)');
+      g.addColorStop(0.5, 'rgba(31,111,235,0.10)');
+      g.addColorStop(1, 'rgba(76,141,255,0.45)');
       ctx.fillStyle = g;
       const bw = Math.max(1.4, (w / bars) * 0.26);
       ctx.fillRect(x - bw/2, mid - amp, bw, amp * 2);
@@ -610,8 +613,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 
 /* ================= ECharts 通用 ================= */
-const AXIS_COLOR = '#5A6272';
-const SPLIT = 'rgba(255,255,255,0.06)';
+const AXIS_COLOR = '#7E90A8';
+const SPLIT = 'rgba(22,38,61,0.08)';
 const charts = [];
 function mount(id, option){
   const el = document.getElementById(id);
@@ -622,10 +625,10 @@ function mount(id, option){
   window.addEventListener('resize', () => c.resize());
 }
 const tooltipStyle = {
-  backgroundColor:'rgba(16,20,27,.96)',
-  borderColor:'rgba(255,255,255,.12)',
+  backgroundColor:'#FFFFFF',
+  borderColor:'#D8E6F7',
   borderWidth:1,
-  textStyle:{color:'#E9ECF2', fontSize:12.5, fontFamily:'Noto Sans SC'},
+  textStyle:{color:'#16263D', fontSize:12.5, fontFamily:'Noto Sans SC'},
   padding:[10,14]
 };
 
@@ -633,7 +636,7 @@ const tooltipStyle = {
 mount('chartScale', {
   backgroundColor:'transparent',
   grid:{left:52, right:34, top:56, bottom:44},
-  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'rgba(255,107,74,.4)'}},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'rgba(31,111,235,.4)'}},
     formatter: p => {
       let s = '<b>'+p[0].axisValue+'</b>';
       p.forEach(i => {
@@ -641,10 +644,10 @@ mount('chartScale', {
       });
       return s;
     }}, tooltipStyle),
-  legend:{top:6, right:6, textStyle:{color:'#98A1B0', fontSize:12}, itemWidth:14, itemHeight:8},
+  legend:{top:6, right:6, textStyle:{color:'#4F637E', fontSize:12}, itemWidth:14, itemHeight:8},
   xAxis:{type:'category', boundaryGap:false,
     data:['2019','2020','2021','2022','2023*','2024*','2025*'],
-    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisLine:{lineStyle:{color:'rgba(22,38,61,.16)'}},
     axisTick:{show:false},
     axisLabel:{color:AXIS_COLOR, fontSize:12}
   },
@@ -657,18 +660,18 @@ mount('chartScale', {
     {
       name:'嘉世咨询测算', type:'line', smooth:0.35,
       data:[0.55,0.81,1.02,1.18,1.35,1.52,1.70],
-      lineStyle:{width:2.6, color:'#FF6B4A'},
-      itemStyle:{color:'#FF6B4A'},
+      lineStyle:{width:2.6, color:'#1F6FEB'},
+      itemStyle:{color:'#1F6FEB'},
       symbol:'circle', symbolSize:7,
       areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[
-        {offset:0, color:'rgba(255,107,74,.22)'},
-        {offset:1, color:'rgba(255,107,74,0)'}
+        {offset:0, color:'rgba(31,111,235,.20)'},
+        {offset:1, color:'rgba(31,111,235,0)'}
       ])}
     },
     {
       name:'CPA白皮书口径', type:'scatter', symbolSize:12,
       data:[['2025*', 1.5]],
-      itemStyle:{color:'#58C7B8', borderColor:'#0B0E13', borderWidth:2}
+      itemStyle:{color:'#4C8DFF', borderColor:'#FFFFFF', borderWidth:2}
     }
   ]
 });
@@ -677,7 +680,7 @@ mount('chartScale', {
   const el = document.getElementById('chartScale');
   if(!el) return;
   const d = document.createElement('div');
-  d.style.cssText = 'font-size:11.5px;color:#5D6575;padding:0 2px 6px';
+  d.style.cssText = 'font-size:11.5px;color:#7E90A8;padding:0 2px 6px';
   d.textContent = '* 2023年起为估算值（E），非实测统计。';
   el.parentNode.insertBefore(d, el.nextSibling);
 })();
@@ -688,11 +691,11 @@ mount('chartAge', {
   tooltip:Object.assign({trigger:'item', formatter:'{b}<br><b>{c}%</b>'}, tooltipStyle),
   series:[{
     type:'pie', radius:['52%','74%'], center:['50%','52%'], avoidLabelOverlap:true,
-    itemStyle:{borderColor:'#0B0E13', borderWidth:3},
+    itemStyle:{borderColor:'#FFFFFF', borderWidth:3},
     label:{show:false},
     data:[
-      {value:83, name:'18—35岁', itemStyle:{color:'#FF6B4A'}},
-      {value:17, name:'其他年龄段', itemStyle:{color:'#2A3140'}}
+      {value:83, name:'18—35岁', itemStyle:{color:'#1F6FEB'}},
+      {value:17, name:'其他年龄段', itemStyle:{color:'#D8E6F7'}}
     ]
   },{
     type:'pie', radius:['0%','40%'], center:['50%','52%'], silent:true,
@@ -700,15 +703,15 @@ mount('chartAge', {
       show:true, position:'center',
       formatter:'{a|83%}\n{b|18—35岁}',
       rich:{
-        a:{fontSize:44, fontWeight:900, color:'#FFFFFF', fontFamily:'Noto Serif SC', lineHeight:56},
-        b:{fontSize:12.5, color:'#98A1B0', lineHeight:22}
+        a:{fontSize:44, fontWeight:900, color:'#0E2A55', fontFamily:'Noto Serif SC', lineHeight:56},
+        b:{fontSize:12.5, color:'#4F637E', lineHeight:22}
       }
     },
     data:[{value:83, name:'18-35岁', itemStyle:{color:'transparent'}}]
   }],
   graphic:[{
     type:'text', left:'center', bottom:12,
-    style:{text:'其中 25—35 岁核心人群占 45.17%', fill:'#E0B26A', fontSize:12.5, fontFamily:'Noto Sans SC'},
+    style:{text:'其中 25—35 岁核心人群占 45.17%', fill:'#1F6FEB', fontSize:12.5, fontFamily:'Noto Sans SC'},
     z:10
   }]
 });
@@ -717,27 +720,27 @@ mount('chartAge', {
 mount('chartGender', {
   backgroundColor:'transparent',
   grid:{left:110, right:60, top:50, bottom:40},
-  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(255,255,255,.04)'}},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(22,38,61,.04)'}},
     formatter: p => {
       let s = '<b>'+p[0].name+'</b>';
       p.forEach(i => s += '<br>' + i.marker + i.seriesName + '　<b>' + i.value + '%</b>');
       return s;
     }}, tooltipStyle),
-  legend:{top:6, right:6, textStyle:{color:'#98A1B0', fontSize:12}, itemWidth:12, itemHeight:8},
+  legend:{top:6, right:6, textStyle:{color:'#4F637E', fontSize:12}, itemWidth:12, itemHeight:8},
   xAxis:{type:'value', max:100, axisLine:{show:false}, axisTick:{show:false},
     axisLabel:{color:AXIS_COLOR, fontSize:12, formatter:'{value}%'},
     splitLine:{lineStyle:{color:SPLIT}}
   },
   yAxis:{type:'category', data:['CPA 白皮书 2026\n（全国调研）','复旦报告 2025\n（小宇宙平台）'],
-    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisLine:{lineStyle:{color:'rgba(22,38,61,.16)'}},
     axisTick:{show:false},
-    axisLabel:{color:'#98A1B0', fontSize:12, lineHeight:17}
+    axisLabel:{color:'#4F637E', fontSize:12, lineHeight:17}
   },
   series:[
-    {name:'女性', type:'bar', barWidth:22, itemStyle:{color:'#FF6B4A', borderRadius:[0,2,2,0]},
-      data:[43.7, 68], label:{show:true, position:'right', color:'#FF6B4A', fontSize:12, formatter:'{c}%'}},
-    {name:'男性', type:'bar', barWidth:22, itemStyle:{color:'#58C7B8', borderRadius:[0,2,2,0]},
-      data:[56.2, 32], label:{show:true, position:'right', color:'#58C7B8', fontSize:12, formatter:'{c}%'}}
+    {name:'女性', type:'bar', barWidth:22, itemStyle:{color:'#4C8DFF', borderRadius:[0,2,2,0]},
+      data:[43.7, 68], label:{show:true, position:'right', color:'#4C8DFF', fontSize:12, formatter:'{c}%'}},
+    {name:'男性', type:'bar', barWidth:22, itemStyle:{color:'#1F6FEB', borderRadius:[0,2,2,0]},
+      data:[56.2, 32], label:{show:true, position:'right', color:'#1F6FEB', fontSize:12, formatter:'{c}%'}}
   ]
 });
 
@@ -745,7 +748,7 @@ mount('chartGender', {
 mount('chartScene', {
   backgroundColor:'transparent',
   grid:{left:118, right:66, top:26, bottom:40},
-  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(255,255,255,.04)'}},
+  tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(22,38,61,.04)'}},
     formatter: p => '<b>'+p[0].name+'</b><br>' + p[0].marker + '占比 <b>' + p[0].value + '%</b>（多选）'}, tooltipStyle),
   xAxis:{type:'value', max:75, axisLine:{show:false}, axisTick:{show:false},
     axisLabel:{color:AXIS_COLOR, fontSize:12, formatter:'{value}%'},
@@ -753,22 +756,22 @@ mount('chartScene', {
   },
   yAxis:{type:'category',
     data:['工作/学习时','休息独处','运动健身','睡前','家务劳动','通勤上下班/学'],
-    axisLine:{lineStyle:{color:'rgba(255,255,255,.14)'}},
+    axisLine:{lineStyle:{color:'rgba(22,38,61,.16)'}},
     axisTick:{show:false},
-    axisLabel:{color:'#C2CAD6', fontSize:13}
+    axisLabel:{color:'#4F637E', fontSize:13}
   },
   series:[{
     type:'bar', barWidth:20,
     data:[
-      {value:15.3, itemStyle:{color:'#3A4252'}},
-      {value:28.5, itemStyle:{color:'#4A5468'}},
-      {value:31.0, itemStyle:{color:'#5A6B7D'}},
-      {value:42.5, itemStyle:{color:'#7C8AA0'}},
-      {value:48.2, itemStyle:{color:'#B08A6A'}},
-      {value:65.8, itemStyle:{color:'#FF6B4A'}}
+      {value:15.3, itemStyle:{color:'#D2E6FB'}},
+      {value:28.5, itemStyle:{color:'#B9D6F9'}},
+      {value:31.0, itemStyle:{color:'#9CC7F7'}},
+      {value:42.5, itemStyle:{color:'#7FB3F0'}},
+      {value:48.2, itemStyle:{color:'#4C8DFF'}},
+      {value:65.8, itemStyle:{color:'#1F6FEB'}}
     ],
     itemStyle:{borderRadius:[0,2,2,0]},
-    label:{show:true, position:'right', color:'#C2CAD6', fontSize:12.5, formatter:'{c}%'}
+    label:{show:true, position:'right', color:'#4F637E', fontSize:12.5, formatter:'{c}%'}
   }]
 });
 
@@ -778,22 +781,22 @@ mount('chartRev', {
   tooltip:Object.assign({trigger:'item', formatter:'{b}<br><b>{c}%</b>'}, tooltipStyle),
   series:[{
     type:'pie', radius:['46%','72%'], center:['50%','54%'],
-    itemStyle:{borderColor:'#0B0E13', borderWidth:3},
-    label:{color:'#C2CAD6', fontSize:12.5, formatter:'{b}\n{c}%', lineHeight:18},
-    labelLine:{lineStyle:{color:'rgba(255,255,255,.2)'}},
+    itemStyle:{borderColor:'#FFFFFF', borderWidth:3},
+    label:{color:'#4F637E', fontSize:12.5, formatter:'{b}\n{c}%', lineHeight:18},
+    labelLine:{lineStyle:{color:'rgba(22,38,61,.25)'}},
     data:[
-      {value:70, name:'广告（口播/冠名/定制）', itemStyle:{color:'#FF6B4A'}},
-      {value:18, name:'内容付费', itemStyle:{color:'#E0B26A'}},
-      {value:12, name:'衍生与其他', itemStyle:{color:'#3A4252'}}
+      {value:70, name:'广告（口播/冠名/定制）', itemStyle:{color:'#1F6FEB'}},
+      {value:18, name:'内容付费', itemStyle:{color:'#0E2A55'}},
+      {value:12, name:'衍生与其他', itemStyle:{color:'#9CC7F7'}}
     ]
   }],
   graphic:[{
     type:'text', left:'center', top:'44%',
-    style:{text:'七成以上', fill:'#FFFFFF', fontSize:22, fontFamily:'Noto Serif SC', fontWeight:700, textAlign:'center'},
+    style:{text:'七成以上', fill:'#0E2A55', fontSize:22, fontFamily:'Noto Serif SC', fontWeight:700, textAlign:'center'},
     z:10
   },{
     type:'text', left:'center', top:'55%',
-    style:{text:'来自广告', fill:'#98A1B0', fontSize:12, textAlign:'center'},
+    style:{text:'来自广告', fill:'#4F637E', fontSize:12, textAlign:'center'},
     z:10
   }]
 });
